@@ -52,7 +52,7 @@ enum DouyinParser {
     /// Parses one HTML document. Returns a ParsedMedia for a complete SSR payload, otherwise
     /// throws a ParseError explaining what was missing.
     static func parseHtml(_ html: String, pageUrl: String) throws -> ParsedMedia {
-        if let parsed = tryParseHtml(html, pageUrl: pageUrl) { return parsed }
+        if let parsed = try tryParseHtml(html, pageUrl: pageUrl) { return parsed }
         throw ParseError(describeNoData(html, pageUrl: pageUrl))
     }
 
