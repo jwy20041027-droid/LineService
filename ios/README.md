@@ -99,7 +99,7 @@ xcodebuild -project LinkSaver.xcodeproj -scheme LinkSaver -configuration Release
 7. **图片/视频缩略图**：缩略图通过带平台请求头的 URLSession 加载并用 ImageIO 降采样，失败时显示平台色占位图；不缓存到磁盘。
 8. **界面适配**：主要按 iPhone 竖屏设计；iPad 以兼容模式展示，未做专门的 iPad 分栏布局；未打包 SF Pro（iOS 使用系统字体，由系统提供）。
 9. **图标**：iOS AppIcon 是用 `tools/gen_icons.py` 生成的 PNG 近似实现「分层玻璃」风格，不是 Apple Icon Composer 的 `.icon` 分层文件，也没有暗色/单色变体（iOS 会从主图标派生）。
-10. **CI 环境**：工作流使用 `macos-15` 运行器与当时最新的 Xcode；未来 Xcode 升级可能带来新的警告或错误。工作流不运行代码签名，也不会自动发布 Release。
+10. **CI 环境**：工作流使用 `macos-15-intel` 运行器与当时最新的 Xcode；未来 Xcode 升级可能带来新的警告或错误。工作流不运行代码签名，也不会自动发布 Release。
 
 ## 许可
 

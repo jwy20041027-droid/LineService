@@ -39,7 +39,7 @@
 
 - **最低系统**：iOS 16.0；**bundle id**：`com.roxy.linksaver`；**版本**：1.1（build 3）；支持 iPhone 与 iPad（界面主要按 iPhone 设计）。
 - **实现**：SwiftUI 原生界面 + 从 Kotlin 版本 1:1 移植的 Swift 解析核心，不引入第三方依赖；保存到系统「照片」App，可在设置中自定义相簿名称（默认「链接收藏家」）。
-- **构建方式**：本机为 Windows，没有 Xcode，因此不在本地编译；由 GitHub Actions 的 `macos-15` 运行器安装 XcodeGen、生成 `.xcodeproj`，再用 `xcodebuild` 以 `CODE_SIGNING_ALLOWED=NO` 编译真机 Release 包，并打包成未签名 IPA。
+- **构建方式**：本机为 Windows，没有 Xcode，因此不在本地编译；由 GitHub Actions 的 `macos-15-intel` 运行器安装 XcodeGen、生成 `.xcodeproj`，再用 `xcodebuild` 以 `CODE_SIGNING_ALLOWED=NO` 编译真机 Release 包，并打包成未签名 IPA。之所以选择 Intel 运行器，是因为新仓库的 arm64 `macos-15` 队列容易因容量不足而超时取消。
 - **获取 IPA**：推送到 GitHub 后，打开仓库 **Actions → iOS Unsigned Build** 等待完成（也可手动 Run workflow），在运行页面下载 artifact **`LinkSaver-1.1-unsigned-ipa`**，解压得到 `LinkSaver-1.1-unsigned.ipa`。
 - **安装**：该 IPA 未签名，需要用你自己的 Apple 开发者证书或自签工具（Sideloadly、AltStore 等）签名后安装；仓库不包含任何证书、描述文件或 Apple 账号信息。首次真机运行需在 iOS 设置中信任对应开发者证书。
 - **详细说明、取舍与已知限制**：见 [`ios/README.md`](ios/README.md)。
@@ -214,7 +214,7 @@ iOS 工程不提供本地产物，正式构建流程为：
 
 1. 推送仓库到 GitHub（`upload-to-github.ps1` / GitHub Desktop / `git push` 均可）。
 2. 在仓库 **Actions → iOS Unsigned Build → Run workflow** 手动触发，或修改 `ios/**` 后由 push 自动触发。
-3. 工作流运行在 `macos-15` 上，执行 `brew install xcodegen` → `xcodegen generate` → `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` → 打包 `Payload/LinkSaver.app` 为 IPA。
+3. 工作流运行在 `macos-15-intel` 上，执行 `brew install xcodegen` → `xcodegen generate` → `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` → 打包 `Payload/LinkSaver.app` 为 IPA。
 4. 在运行页面下载 artifact **`LinkSaver-1.1-unsigned-ipa`**；这是未签名 IPA，需要自签后安装。如果构建失败，可下载附加的 `xcodebuild-log` artifact 查看日志。
 
 更详细步骤、自签说明与 iOS 已知限制见 [`ios/README.md`](ios/README.md)。

@@ -18,7 +18,10 @@ concurrency:
 jobs:
   build-unsigned-ipa:
     name: Build unsigned IPA
-    runs-on: macos-15
+    # The arm64 macos-15 pool can be heavily queued for new repositories ("job was not
+    # acquired by Runner"). macos-15-intel is the x86_64 macOS 15 image and builds the same
+    # unsigned device IPA; the app is architecture-independent Swift/UIKit code.
+    runs-on: macos-15-intel
     timeout-minutes: 30
 
     steps:
