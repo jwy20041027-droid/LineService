@@ -32,7 +32,7 @@ enum DouyinParser {
     static func parse(url: String) async throws -> ParsedMedia {
         let response = try await HttpClient.get(url, headers: RequestHeaders.forDouyinHtml())
         let html = response.text()
-        if let parsed = tryParseHtml(html, pageUrl: response.finalUrl) { return parsed }
+        if let parsed = try tryParseHtml(html, pageUrl: response.finalUrl) { return parsed }
 
         // www.douyin.com/video/<id> (or a link with modal_id) sometimes returns a page without
         // SSR data. The standard iesdouyin share endpoint still serves it to a mobile user agent.
@@ -43,7 +43,7 @@ enum DouyinParser {
                 "https://www.iesdouyin.com/share/video/\(id)/",
                 headers: RequestHeaders.forDouyinHtml()
             )
-            if let parsed = tryParseHtml(shareResponse.text(), pageUrl: shareResponse.finalUrl) { return parsed }
+            if let parsed = try tryParseHtml(shareResponse.text(), pageUrl: shareResponse.finalUrl) { return parsed }
             throw ParseError(describeNoData(shareResponse.text(), pageUrl: shareResponse.finalUrl))
         }
         throw ParseError(describeNoData(html, pageUrl: response.finalUrl))
@@ -58,7 +58,7 @@ enum DouyinParser {
 
     /// Returns nil only when the page has no usable SSR payload, so `parse` can try the standard
     /// share endpoint. A payload that contains a work with no downloadable media throws directly.
-    private static func tryParseHtml(_ html: String, pageUrl: String) -> ParsedMedia? {
+    private static func tryParseHtml(_ html: String, pageUrl: String) throws -> ParsedMedia? {
         guard let rawState = HtmlUtil.extractBalancedJson(html, marker: "window._ROUTER_DATA") else { return nil }
         guard let rootObject = try? JSONSerialization.jsonObject(with: Data(HtmlUtil.jsToJson(rawState).utf8)),
               let root = rootObject as? [String: Any],

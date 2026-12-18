@@ -153,7 +153,8 @@ enum XhsParser {
             }
             for value in detailMap.values {
                 guard let entry = value as? [String: Any] else { continue }
-                if let candidate = entry.dict("note") ?? entry, looksLikeNote(candidate) { return candidate }
+                let candidate = entry.dict("note") ?? entry
+                if looksLikeNote(candidate) { return candidate }
             }
         }
         var visited = 0
