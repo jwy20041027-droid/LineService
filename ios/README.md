@@ -10,7 +10,7 @@
 - 支持跟随系统 / 浅色 / 深色外观，界面采用圆润卡片与 SwiftUI 原生动效；
 - 不需要登录账号，不需要后端服务。
 
-> 当前仓库**不包含预编译的 IPA**。本机是 Windows 环境，无法运行 Xcode，因此 iOS 版本的正式编译交给 GitHub Actions 的 macOS 运行器完成；产物是**未签名 IPA**，由你用自己的证书/工具自签后安装（Sideloadly、AltStore、开发者证书重签等均可）。
+> 本机是 Windows 环境，无法运行 Xcode，因此 iOS 版本的编译交给 GitHub Actions 的 macOS 运行器完成；产物是**未签名 IPA**，由你用自己的证书/工具自签后安装（Sideloadly、AltStore、开发者证书重签等均可）。本次交付的未签名 IPA 已放在 `../dist/LinkSaver-1.1-unsigned.ipa`（1,096,869 字节，SHA-256 `e1afd4608b3e9897f2da380e4887f3cf0486c54687fd326f8159c33f79f39263`），来自 2026-12-18 成功的工作流运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899)。
 
 ## 目录结构
 
@@ -44,6 +44,8 @@ ios/
    - 或使用你常用的自签工具（Sideloadly、AltStore 等）导入 IPA 并签名安装。
 
    自签工具会向你的 Apple ID 申请免费开发证书、添加你的设备 UDID 并重签；本仓库不包含任何证书、描述文件或 Apple 账号信息。首次在真机运行需要在 iOS「设置 → 通用 → VPN与设备管理」中信任对应开发者证书。
+
+本次已验证的真实编译记录：提交 `5eb273d` 的运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899) 在 `macos-15-intel` + Xcode 16.4 上全部步骤成功，artifact 约 1.09 MB。此前两次构建暴露的 `DouyinParser` / `XhsParser` Swift 编译错误已修复并推送。
 
 ### 手动运行（在 Mac 上，可选）
 
@@ -84,14 +86,14 @@ xcodebuild -project LinkSaver.xcodeproj -scheme LinkSaver -configuration Release
 
 ## 测试与验证现状
 
-- **本机没有 Xcode / Swift 编译器**，所以 iOS 代码没有在本地经过 `xcodebuild` 或 XCTest。目前完成的是：全部 24 个 Swift 文件通过 tree-sitter Swift 语法解析，以及逐文件的人工静态复核；解析核心、下载、相册写入、历史的单元测试尚未建立。
-- 因此第一次 GitHub Actions 构建是第一次真实编译。如果出现编译错误（例如 SDK 版本差异、Swift 并发检查、XcodeGen 选项差异），请查看工作流日志中的 `xcodebuild` 报错并反馈；失败时工作流会额外上传 `xcodebuild-log` artifact。
-- 解析逻辑（HTML/JS 数据提取、短链重定向、`playwm → play`、小红书流选择等）与 Android 版本同源；Android 版本的 27 个离线测试与 7 个真实链接测试已通过，但 iOS 端尚未进行真实设备上的网络/相册交互验证。
+- **本机没有 Xcode / Swift 编译器**，所以 iOS 代码没有在本地经过 `xcodebuild` 或 XCTest。已完成：全部 24 个 Swift 文件通过 tree-sitter Swift 语法解析、逐文件人工静态复核，以及 GitHub Actions 上的真实真机 Release 编译（运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899) 成功，Xcode 16.4）；解析核心、下载、相册写入、历史的 XCTest 单元测试尚未建立。
+- 第一次真实编译（运行 `50314203667`）暴露了两个 Swift 编译错误：`DouyinParser.tryParseHtml` 需要 `throws` 且 `parseHtml` 中调用需要 `try`；`XhsParser` 对非可选字典的可选绑定。两处均已修复，相关提交已推送。`ThumbnailLoader` 在 async 上下文使用 `NSLock` 在 Swift 6 模式下会报错，当前 Swift 5 模式下只是警告，后续升级 Swift 语言模式时需改为受控锁。
+- 解析逻辑（HTML/JS 数据提取、短链重定向、`playwm → play`、小红书流选择等）与 Android 版本同源；Android 版本的 27 个离线测试与 7 个真实链接测试已通过，但 iOS 端尚未进行真实设备/模拟器上的网络、下载与相册交互验证。
 
 ## 已知限制
 
 1. **未签名产物**：仓库不提供、也不会自动生成已签名 IPA；你需要自签。GitHub Actions 的 macOS 运行器不会接触你的 Apple 证书。
-2. **未在本地编译验证**：首次 CI 构建可能暴露少量 Swift/Xcode 编译问题，需要根据日志修正；这不影响 Android 版本已经构建验证的状态。
+2. **验证范围**：已在 GitHub Actions 的 macOS 运行器上通过真机 Release 编译；但本机仍无法本地编译，未运行 XCTest/模拟器，后续 Xcode 或 SDK 升级可能出现新的警告或错误，需要按 `xcodebuild-log` 修正。
 3. **保存位置只能选相册名**：不能像 Android 那样指定任意文件夹；相册名限制 40 个字符并会过滤 `/ \ : * ? " < > |` 和控制字符。
 4. **平台限制与 Android 相同**：只解析公开页面，不登录、不携带 Cookie；短链过期、验证码/安全验证、私密或已删除作品会解析失败；微信公众号不支持视频号和腾讯视频外链；小红书部分笔记公开页可能返回空数据；抖音部分短链可能失效。详见根目录 README 的「已知限制」。
 5. **媒体格式**：网页图片按常见格式保存为 jpg/png/gif/webp；保存到相册时 WebP 会转成 JPEG，GIF 保留原文件。视频按原文件保存为 MP4；不支持 HLS(m3u8) 分片流合并、不支持 Live Photo 动态部分，也不支持断点续传。

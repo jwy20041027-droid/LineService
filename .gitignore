@@ -30,6 +30,7 @@ ios/build/
 ios/DerivedData/
 ios/Support/Info.plist
 *.ipa
+!dist/LinkSaver-1.1-unsigned.ipa
 *.dSYM
 xcuserdata/
 .swiftpm/

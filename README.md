@@ -11,6 +11,7 @@
 | 完整 Android 工程 | `link-saver/LinkSaver/` |
 | 完整 iOS 工程（SwiftUI 源码 + XcodeGen 描述） | `link-saver/ios/`（工程说明见 `link-saver/ios/README.md`） |
 | iOS 未签名 IPA 的 GitHub Actions 工作流 | `link-saver/.github/workflows/ios-unsigned.yml` |
+| iOS 未签名 IPA（GitHub Actions 构建产物，需自签） | `link-saver/dist/LinkSaver-1.1-unsigned.ipa` |
 | 可直接安装的 APK（debug 签名） | `link-saver/dist/Roxy-1.1-debug.apk` |
 | Gradle 原始产物 | `link-saver/LinkSaver/app/build/outputs/apk/debug/app-debug.apk` |
 | 一键上传 GitHub 脚本（PowerShell） | `link-saver/upload-to-github.ps1` |
@@ -24,7 +25,7 @@
 - APK SHA-256：`BE1AD59E0066715F34B3667C165C1CF7C96DDC9B9734F5AAD6CB642208CF13E5`
 - 签名：Android Debug（APK Signature Scheme v2，`CN=Android Debug, O=Android, C=US`）
 - 安装：`adb install -r link-saver/dist/Roxy-1.1-debug.apk`，或把 APK 发到手机后手动允许“安装未知来源应用”。
-- iOS：最低 **iOS 16.0**，不提供预编译 IPA；推送到 GitHub 后在 Actions 中下载未签名 IPA（artifact `LinkSaver-1.1-unsigned-ipa`），用你自己的证书/工具自签安装。
+- iOS：最低 **iOS 16.0**；已由 GitHub Actions 的 macOS 运行器编译出未签名 IPA，随源码包提供于 `link-saver/dist/LinkSaver-1.1-unsigned.ipa`（1,096,869 字节，SHA-256 `e1afd4608b3e9897f2da380e4887f3cf0486c54687fd326f8159c33f79f39263`），也可在仓库 **Actions → iOS Unsigned Build** 的成功运行中下载 artifact `LinkSaver-1.1-unsigned-ipa`；用你自己的证书/工具自签后安装。
 
 ## Roxy 1.1 更新内容
 
@@ -40,7 +41,8 @@
 - **最低系统**：iOS 16.0；**bundle id**：`com.roxy.linksaver`；**版本**：1.1（build 3）；支持 iPhone 与 iPad（界面主要按 iPhone 设计）。
 - **实现**：SwiftUI 原生界面 + 从 Kotlin 版本 1:1 移植的 Swift 解析核心，不引入第三方依赖；保存到系统「照片」App，可在设置中自定义相簿名称（默认「链接收藏家」）。
 - **构建方式**：本机为 Windows，没有 Xcode，因此不在本地编译；由 GitHub Actions 的 `macos-15-intel` 运行器安装 XcodeGen、生成 `.xcodeproj`，再用 `xcodebuild` 以 `CODE_SIGNING_ALLOWED=NO` 编译真机 Release 包，并打包成未签名 IPA。之所以选择 Intel 运行器，是因为新仓库的 arm64 `macos-15` 队列容易因容量不足而超时取消。
-- **获取 IPA**：推送到 GitHub 后，打开仓库 **Actions → iOS Unsigned Build** 等待完成（也可手动 Run workflow），在运行页面下载 artifact **`LinkSaver-1.1-unsigned-ipa`**，解压得到 `LinkSaver-1.1-unsigned.ipa`。
+- **已完成的真实构建**：2026-12-18 在提交 `5eb273d` 上，工作流运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899) 成功（Xcode 16.4，所有步骤成功），生成 artifact `LinkSaver-1.1-unsigned-ipa`。此前两次失败的编译错误已修复并提交。
+- **获取 IPA**：本次交付的 IPA 已下载并放在 `link-saver/dist/LinkSaver-1.1-unsigned.ipa`；以后也可在仓库 **Actions → iOS Unsigned Build** 的最新成功运行页面下载 artifact **`LinkSaver-1.1-unsigned-ipa`**（zip），解压得到 `LinkSaver-1.1-unsigned.ipa`。
 - **安装**：该 IPA 未签名，需要用你自己的 Apple 开发者证书或自签工具（Sideloadly、AltStore 等）签名后安装；仓库不包含任何证书、描述文件或 Apple 账号信息。首次真机运行需在 iOS 设置中信任对应开发者证书。
 - **详细说明、取舍与已知限制**：见 [`ios/README.md`](ios/README.md)。
 
@@ -153,7 +155,7 @@ link-saver/
 - **保存**：iOS 不允许 App 写任意文件夹，因此不做目录选择；改为写入系统相册，并把“保存位置”定义为相簿名称。相册写入使用 `PHPhotoLibrary`（`readWrite` 权限），保存时若遇到 WebP 会先转成 JPEG。
 - **工程**：使用 XcodeGen 的 `project.yml` 描述工程，避免在仓库中维护易冲突的 `.xcodeproj`；Xcode 工程由 CI 生成。
 - **界面**：使用原生 SwiftUI 的 `TabView`、`NavigationStack`、分组卡片、圆角按钮、分段控件、`alert` 与系统动效，天然支持动态字体、浅色/深色模式与系统颜色。
-- **测试与验证**：Windows 本机无 Swift/Xcode 工具链，未做本地编译与 XCTest；已用 tree-sitter 对全部 Swift 文件做语法解析并人工静态复核，真实构建由 GitHub Actions 完成。详见 `ios/README.md`。
+- **测试与验证**：Windows 本机无 Swift/Xcode 工具链，未做本地编译与 XCTest；全部 Swift 文件通过 tree-sitter 语法解析与人工静态复核，并已由 GitHub Actions 在 macOS 上完成真实编译（运行 `50317151899` 成功，产物见上）。未在真实 iPhone 上做安装、解析与相册写入回归。详见 `ios/README.md`。
 
 ## 构建说明
 
@@ -210,12 +212,14 @@ Set-Location "$ws\link-saver\LinkSaver"
 
 ### iOS 构建（GitHub Actions，不在本机编译）
 
-iOS 工程不提供本地产物，正式构建流程为：
+iOS 工程不在本机编译；本次已由 GitHub Actions 在 macOS 上编译成功，未签名 IPA 位于 `link-saver/dist/LinkSaver-1.1-unsigned.ipa`。正式构建流程为：
 
 1. 推送仓库到 GitHub（`upload-to-github.ps1` / GitHub Desktop / `git push` 均可）。
 2. 在仓库 **Actions → iOS Unsigned Build → Run workflow** 手动触发，或修改 `ios/**` 后由 push 自动触发。
 3. 工作流运行在 `macos-15-intel` 上，执行 `brew install xcodegen` → `xcodegen generate` → `xcodebuild ... CODE_SIGNING_ALLOWED=NO build` → 打包 `Payload/LinkSaver.app` 为 IPA。
 4. 在运行页面下载 artifact **`LinkSaver-1.1-unsigned-ipa`**；这是未签名 IPA，需要自签后安装。如果构建失败，可下载附加的 `xcodebuild-log` artifact 查看日志。
+
+本次交付时，提交 `5eb273d` 的运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899) 已成功；首次编译（`50314203667`）暴露的两个 Swift 编译错误（`DouyinParser` 的 `throws`/`try` 与 `XhsParser` 的可选绑定）已修复，相关修复均已推送到 `main`。
 
 更详细步骤、自签说明与 iOS 已知限制见 [`ios/README.md`](ios/README.md)。
 
@@ -244,11 +248,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-to-github.ps1 `
 powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-to-github.ps1 -PrepareOnly
 ```
 
-- 脚本上传的内容遵循 `.gitignore`：包含 Android 与 iOS 源码、`ios/project.yml`、`.github/workflows/ios-unsigned.yml`、README、LICENSE、`dist/Roxy-1.1-debug.apk` 和构建脚本；**不包含** `.tools/`、`.tmp/`、`.gradle-home/`、`.android-home/`、`recon/`、`refs/`、`LinkSaver/local.properties`、生成的 Xcode 工程/构建产物/签名文件。推送到 `main`/`master` 时 iOS 工作流会自动开始一次未签名构建。
+- 脚本上传的内容遵循 `.gitignore`：包含 Android 与 iOS 源码、`ios/project.yml`、`.github/workflows/ios-unsigned.yml`、README、LICENSE、`dist/Roxy-1.1-debug.apk`、`dist/LinkSaver-1.1-unsigned.ipa`（特例放行，便于直接下载）和构建脚本；**不包含** `.tools/`、`.tmp/`、`.gradle-home/`、`.android-home/`、`recon/`、`refs/`、`LinkSaver/local.properties`、生成的 Xcode 工程/构建产物/签名文件。推送到 `main`/`master` 时 iOS 工作流会自动开始一次未签名构建。
 - 登录凭据由 GitHub CLI 保存在系统凭据管理器中，不会写入仓库；脚本也不会把账号密码写入任何文件。
 - 要求 Windows PowerShell 5.1+、可访问 GitHub（脚本会尝试下载便携 Git/gh；受限网络可能需要在系统预先安装 Git 与 `gh`）。首次运行需下载约 40–70 MB 的便携工具，耗时取决于网络。
 - 若仓库已存在且本地已有 `origin`，脚本会更新提交并推送；推送冲突（远端有新提交）时按 Git 的普通错误提示处理，需手动拉取后重试。
-- 本次已用 `-PrepareOnly` 在本机验证：下载便携 Git、初始化仓库、提交 100 个受控文件（含 iOS 源码、`ios/project.yml`、`ios/README.md` 与 `.github/workflows/ios-unsigned.yml`），且 `.tools/`、`.tmp/`、缓存、`local.properties`、`recon/`、`refs/`、生成的 Xcode 工程与 IPA 均被忽略。真实浏览器授权、创建远程仓库与推送需要你的 GitHub 账号完成，未使用真实账号执行；`gh repo create --source . --remote origin --push` 的参数已通过 `gh 2.108.0` 帮助输出确认。
+- 本次已用 `-PrepareOnly` 在本机验证：下载便携 Git、初始化仓库、提交 100 个受控文件（含 iOS 源码、`ios/project.yml`、`ios/README.md` 与 `.github/workflows/ios-unsigned.yml`），且 `.tools/`、`.tmp/`、缓存、`local.properties`、`recon/`、`refs/`、生成的 Xcode 工程与 IPA 均被忽略。交付时也用真实的 `jwy20041027-droid/LineService` 仓库完成了浏览器授权、创建远程仓库与推送，并成功触发 iOS 工作流；浏览器登录状态与 `gh` 令牌未写入仓库。
 
 ## 测试
 
@@ -285,9 +289,10 @@ $env:LIVE_TESTS = "1"
 
 ### iOS 端验证现状
 
-- 本机是 Windows 环境，没有 Xcode / `swiftc` / `xcodegen`，因此没有运行 `xcodebuild`、iOS 模拟器或 XCTest。
+- 本机是 Windows 环境，没有 Xcode / `swiftc` / `xcodegen`，因此没有在本地运行 `xcodebuild`、iOS 模拟器或 XCTest。
 - 已对 `ios/LinkSaver` 下全部 24 个 Swift 文件做 tree-sitter 语法解析（全部通过）和逐文件静态复核；同时修复了多选下载重复入队、入口视图主线程隔离等潜在问题。
-- 第一次真实编译发生在 GitHub Actions 工作流中；首次构建若出现 Swift/Xcode 兼容性错误，会通过 `xcodebuild-log` artifact 暴露，需要根据日志修正。iOS 解析器与 Android 版本同源，但 iOS 端尚未做真实链接与相册写入的设备回归测试。
+- GitHub Actions 已完成真实编译：提交 `5eb273d` 的运行 [`50317151899`](https://github.com/jwy20041027-droid/LineService/actions/runs/50317151899) 在 `macos-15-intel` + Xcode 16.4 上成功生成未签名 IPA。此前两次构建失败并已修复：`DouyinParser` 的 `tryParseHtml` 改为 `throws` 且调用处补 `try`；`XhsParser` 的可选绑定改为非可选值赋值。`ThumbnailLoader` 在 async 上下文使用 `NSLock` 会产生 Swift 6 模式警告（当前 Swift 5 模式下仅警告）。
+- 未运行 iOS XCTest 或模拟器测试；iOS 解析器与 Android 版本同源，但 iOS 端尚未做真实链接、下载、相册写入与历史记录的真机/模拟器回归。
 - 验证命令（在已有 Swift 工具链的机器上可选，本机未执行）：`cd ios && xcodegen generate && xcodebuild -project LinkSaver.xcodeproj -scheme LinkSaver -sdk iphonesimulator build`。
 
 ## 已知限制
@@ -305,9 +310,9 @@ $env:LIVE_TESTS = "1"
 ### iOS 特有
 
 10. **未签名 IPA**：GitHub Actions 只产出未签名 IPA，必须由你用自己的证书/自签工具签名后安装；本仓库不包含 Apple 证书、描述文件或账号。
-11. **首次真实编译风险**：iOS 代码未在本地通过 Xcode 编译；语法检查与静态复核不能完全替代真实构建，首次 CI 可能需要按日志修正编译问题。
+11. **iOS 构建验证范围**：iOS 已通过 GitHub Actions 的 macOS 真机 Release 编译，但本机仍无 Xcode，未运行 XCTest 或模拟器；后续 Xcode/SDK 升级可能带来新的警告或错误，需要按 `xcodebuild-log` 修正。
 12. **无文件夹选择**：iOS 沙箱限制下只能自定义相册名称，不能像 Android 一样选择 `Pictures/`、`Movies/` 子目录；相册名会过滤非法字符。
-13. **iOS 端未做设备回归**：解析、下载、相册写入、历史记录在 iOS 真机上的实际表现尚未验证；平台页面改版、短链过期、验证码等限制与 Android 相同。
+13. **iOS 端未做设备回归**：编译已通过，但解析、下载、相册写入、历史记录在 iOS 真机上的实际表现尚未验证；平台页面改版、短链过期、验证码等限制与 Android 相同。
 14. **格式与后台限制**：不支持 HLS 流合并、Live Photo 动态部分、断点续传和后台下载；WebP 存入相册时转 JPEG；缩略图不写入磁盘缓存；主要按 iPhone 竖屏设计，iPad 未做专门分栏布局。
 15. **图标/界面**：iOS AppIcon 为脚本生成的近似“分层玻璃”图标，不是 Icon Composer 源文件；iOS 不包含 SF Pro（由系统提供字体）。
 
