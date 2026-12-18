@@ -1,0 +1,7 @@
+<resources>
+    <!-- iOS systemGroupedBackground (light) and systemBackground (dark). -->
+    <color name="window_background">#F2F2F7</color>
+    <color name="window_background_dark">#000000</color>
+    <!-- Design-time fallback; the adaptive icon uses drawable/ic_launcher_background. -->
+    <color name="ic_launcher_background">#0A84FF</color>
+</resources>

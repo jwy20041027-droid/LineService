@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Monochrome layer for Android 13+ themed icons (Material You). The system tints
+  every opaque pixel, so the same layered-cards + download-badge motif is drawn
+  with white strokes and fills, letting transparency provide the separation.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back and middle cards: outlines -->
+    <path
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M34,28 h17 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-17 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+    <path
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M38,34 h17 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-17 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+    <!-- Front card shown as a solid silhouette with the photo motif cut out by contrast -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:pathData="M43,40 h20 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-20 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M44.8,49 a3.2,3.2 0 1 1,6.4 0 a3.2,3.2 0 1 1,-6.4 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M41,64 L47.5,54 L53,60 L57,54.5 L66.5,64 Z" />
+    <!-- Badge ring and arrow -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="#00000000"
+        android:pathData="M57.5,67 a10.5,10.5 0 1 1,21 0 a10.5,10.5 0 1 1,-21 0" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M68,61.6 L68,68.2 M64.8,65.2 L68,68.4 L71.2,65.2 M63.8,71.5 L72.2,71.5" />
+</vector>

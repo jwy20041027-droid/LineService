@@ -1,0 +1,15 @@
+<resources>
+    <!--
+      Plain platform theme: Compose draws every pixel (Apple HIG styling), so no
+      Material/AppCompat theme attributes or action bar should leak into the UI.
+      Edge-to-edge is enabled in MainActivity; the window background avoids a
+      white flash before the first Compose frame.
+    -->
+    <style name="Theme.LinkSaver" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorAccent">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

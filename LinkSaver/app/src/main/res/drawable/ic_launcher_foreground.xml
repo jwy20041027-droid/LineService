@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icon Composer-inspired foreground layer.
+  Three stacked, translucent "photo cards" with a glassy download badge. The
+  shading (soft shadows, rim light, top-left specular highlight) mimics Icon
+  Composer's layered glass depth while staying a plain Android vector drawable.
+  Everything important sits inside the 66dp adaptive-icon safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back card -->
+    <path
+        android:fillColor="#2BFFFFFF"
+        android:strokeColor="#4DFFFFFF"
+        android:strokeWidth="0.8"
+        android:pathData="M34,28 h17 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-17 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+    <!-- Middle card -->
+    <path
+        android:fillColor="#57FFFFFF"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="0.8"
+        android:pathData="M38,34 h17 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-17 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+    <!-- Front photo card -->
+    <path android:pathData="M43,40 h20 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-20 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="42"
+                android:startY="40"
+                android:endX="64"
+                android:endY="72">
+                <item android:offset="0.0" android:color="#FFFFFFFF" />
+                <item android:offset="1.0" android:color="#FFE3F0FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Sun and mountains on the front card -->
+    <path
+        android:fillColor="#FF3D9BFF"
+        android:pathData="M44.8,49 a3.2,3.2 0 1 1,6.4 0 a3.2,3.2 0 1 1,-6.4 0" />
+    <path
+        android:fillColor="#FF0A84FF"
+        android:pathData="M41,64 L47.5,54 L53,60 L57,54.5 L66.5,64 Z" />
+    <path
+        android:fillColor="#80005FE6"
+        android:pathData="M41,64 L47.5,57.5 L52.5,61.5 L48,64 Z" />
+    <!-- Glass rim highlight along the top-left of the front card -->
+    <path
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M42.5,45.5 C43,43.5 44.2,42.3 46,41.8" />
+    <!-- Contact shadow under the download badge -->
+    <path
+        android:fillColor="#24002266"
+        android:pathData="M57.5,68 a10.5,10.5 0 1 1,21 0 a10.5,10.5 0 1 1,-21 0" />
+    <!-- Download badge -->
+    <path android:pathData="M57.5,67 a10.5,10.5 0 1 1,21 0 a10.5,10.5 0 1 1,-21 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="60"
+                android:startY="57"
+                android:endX="78"
+                android:endY="77">
+                <item android:offset="0.0" android:color="#FF52ABFF" />
+                <item android:offset="0.55" android:color="#FF0A84FF" />
+                <item android:offset="1.0" android:color="#FF0057D9" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="1.0"
+        android:fillColor="#00000000"
+        android:pathData="M57.5,67 a10.5,10.5 0 1 1,21 0 a10.5,10.5 0 1 1,-21 0" />
+    <!-- Inner refraction arc on the badge -->
+    <path
+        android:strokeColor="#73FFFFFF"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M59.6,62.6 A9.4,9.4 0 0 1 67.8,57.6" />
+    <!-- White download arrow and tray -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M68,61.6 L68,68.2 M64.8,65.2 L68,68.4 L71.2,65.2 M63.8,71.5 L72.2,71.5" />
+</vector>

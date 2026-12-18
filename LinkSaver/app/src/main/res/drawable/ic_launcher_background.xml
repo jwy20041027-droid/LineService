@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icon Composer-inspired background layer: a blue gradient with two soft light
+  blooms and a top glass sheen. Kept flat enough to read well on all launcher masks.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="8"
+                android:startY="4"
+                android:endX="100"
+                android:endY="108">
+                <item android:offset="0.0" android:color="#FF58A6FF" />
+                <item android:offset="0.46" android:color="#FF0A84FF" />
+                <item android:offset="1.0" android:color="#FF0047C7" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#2EFFFFFF"
+        android:pathData="M14,30 a34,34 0,1 1,68 0 a34,34 0,1 1,-68 0" />
+    <path
+        android:fillColor="#1FFFFFFF"
+        android:pathData="M66,94 a32,32 0,1 1,64 0 a32,32 0,1 1,-64 0" />
+    <path android:pathData="M0,0h108v52c-30,12 -78,12 -108,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="0"
+                android:endX="54"
+                android:endY="58">
+                <item android:offset="0.0" android:color="#38FFFFFF" />
+                <item android:offset="1.0" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

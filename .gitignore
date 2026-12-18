@@ -1,0 +1,42 @@
+# Gradle / Android build output and caches
+build/
+.gradle/
+.kotlin/
+*.class
+*.dex
+*.hprof
+captures/
+.cxx/
+
+# Local-only configuration
+local.properties
+keystore.properties
+*.keystore
+*.jks
+
+# Portable tools and local build sandboxes created by upload-to-github.ps1
+/.tools/
+/.tmp/
+/.gradle-home/
+/.android-home/
+
+# Local research material and reference clones (not part of the app)
+/recon/
+/refs/
+
+# iOS generated project, build products and local archives
+ios/LinkSaver.xcodeproj/
+ios/build/
+ios/DerivedData/
+ios/Support/Info.plist
+*.ipa
+*.dSYM
+xcuserdata/
+.swiftpm/
+
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
